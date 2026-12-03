@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Document</title>
+</head>
+
+<body>
+    <div class="fundo">
+        <div class="keys">
+            <div data-key="65" class="key">
+                <p>A</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="83" class="key">
+                <p>s</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="68" class="key">
+                <p>d</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="70" class="key">
+                <p>f</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="71" class="key">
+                <p>g</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="72" class="key">
+                <p>h</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="74" class="key">
+                <p>j</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="75" class="key">
+                <p>k</p>
+                <span class="sound">batida</span>
+            </div>
+            <div data-key="76" class="key">
+                <p>l</p>
+                <span class="sound">batida</span>
+            </div>
+        </div>
+    </div>
+    <audio data-key="65" src="sound/batida1.mp3"></audio>
+    <audio data-key="83" src="sound/batida2.mp3"></audio>
+    <audio data-key="68" src="sound/batida3.mp3"></audio>
+    <audio data-key="70" src="sound/batida4.mp3"></audio>
+    <audio data-key="71" src="sound/batida5.mp3"></audio>
+    <audio data-key="72" src="sound/batida6.mp3"></audio>
+    <audio data-key="74" src="sound/batida7.mp3"></audio>
+    <audio data-key="75" src="sound/batida8.mp3"></audio>
+    <audio data-key="76" src="sound/batida9.mp3"></audio>wn
+    <script>
+        window.addEventListener('keydown', function (e) {
+            const audio = document.querySelector(`audio[data-key="${e.keyCode}"]`);
+            const key = document.querySelector(`.key[data-key="${e.keyCode}"]`);
+            if (!audio) return;
+            audio.currentTime = 0; //volta pro começo
+            audio.play();
+            key.classList.add('playing');
+        });
+        function removeTransition(e) {
+            if (e.propertyName !== 'transform') return;
+            this.classList.remove('playing');
+        }
+        const keys = document.querySelectorAll('.key');
+        keys.forEach(key => key.addEventListener('transitionend', removeTransition));
+
+    </script>
+</body>
+
+</html>
